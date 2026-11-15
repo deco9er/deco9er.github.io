@@ -187,7 +187,7 @@ img { display: block; max-width: 100%; }
 .svc li:hover svg { color: var(--acc); transform: translate(3px, -3px); }
 
 /* contacts */
-.contact-cta { margin-top: 32px; }
+.contact-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .links { list-style: none; border-top: 1px solid var(--line); }
 .links li { border-bottom: 1px solid var(--line); }
 .links a {
@@ -730,7 +730,10 @@ footer a:hover { color: var(--ink); }
     <div class="sec-head reveal">
       <h2>Напишите, <em>обсудим</em> задачу</h2>
       <p class="lead">Отвечаю в Telegram. Идеи и предложения можно оставить анонимно через бота.</p>
-      <a class="btn btn-primary contact-cta" href="https://t.me/deco9er" target="_blank" rel="noopener">Написать в Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="contact-cta">
+        <a class="btn btn-primary" href="https://t.me/deco9er" target="_blank" rel="noopener">Написать в Telegram <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="https://lolz.team/members/9776608/" target="_blank" rel="noopener">Lolzteam <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
     </div>
     <ul class="links sec-body">
       <li class="reveal" style="--i:0"><a href="https://t.me/predIdeco9erbot" target="_blank" rel="noopener"><strong>Бот предложений</strong><span>@predIdeco9erbot</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></li>
