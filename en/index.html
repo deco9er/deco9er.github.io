@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      try {
+        if (!sessionStorage.getItem('deco9er-intro')) document.documentElement.classList.add('zw-intro-on');
+      } catch {
+        document.documentElement.classList.add('zw-intro-on');
+      }
+    }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>deco9er — Python developer</title>
+  <meta name="description" content="Personal bio of deco9er. I build Telegram bots and apps, automate routine tasks, and learn system administration.">
+  <meta name="theme-color" content="#05060a">
+  <link rel="canonical" href="https://deco9er.fun/en/">
+  <link rel="alternate" hreflang="ru" href="https://deco9er.fun/">
+  <link rel="alternate" hreflang="en" href="https://deco9er.fun/en/">
+  <link rel="alternate" hreflang="x-default" href="https://deco9er.fun/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://deco9er.fun/en/">
+  <meta property="og:title" content="deco9er — Python developer">
+  <meta property="og:description" content="Personal bio of deco9er. I build Telegram bots and apps, automate routine tasks, and learn system administration.">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../zw.css">
+  <script src="../threads.js" defer></script>
+  <script src="../zw.js" defer></script>
+</head>
+<body>
+  <div class="zw-intro">
+    <span class="zw-intro__name" aria-hidden="true"><span>deco9er</span></span>
+    <button class="btn btn--ghost zw-intro__skip" type="button">Skip</button>
+  </div>
+  <div class="zw-grid-bg" aria-hidden="true"></div>
+
+  <nav class="zw-nav" aria-label="Main navigation">
+    <div class="zw-nav__in">
+      <a class="zw-logo" href="#top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="6"/><path d="M8 7.5h4a4.5 4.5 0 0 1 0 9H8z"/></svg>
+        <span>deco9er</span>
+      </a>
+      <div class="zw-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="language-switch" role="group" aria-label="Site language">
+        <a lang="ru" hreflang="ru" href="../index.html">RU</a>
+        <span lang="en" aria-current="page">EN</span>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="zw-hero" aria-labelledby="name">
+      <div class="zw-threads" aria-hidden="true"></div>
+      <div class="zw-spot" aria-hidden="true"></div>
+      <div class="zw-hero__in">
+        <p class="zw-eyebrow">Python developer</p>
+        <h1 class="zw-h1" id="name" data-blur>deco9er</h1>
+        <p class="zw-lead">I’m 15 and recently got into programming and system administration. I write small programs, try new things, and learn by building my own projects.</p>
+        <div class="zw-acts">
+          <a class="btn btn--glow" href="#contact">Contact</a>
+          <a class="btn btn--ghost" href="#projects">Projects</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="zw-section" id="about" aria-labelledby="about-title">
+      <h2 class="zw-h2" id="about-title">What I do</h2>
+      <div class="zw-feats">
+        <article class="zw-card zw-feat" style="--c: #a99cff">
+          <div class="zw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 7 4 5-4 5m7 0h5"/></svg></div>
+          <h3>Bots and apps</h3>
+          <p>I use Python to build small Telegram bots and desktop apps. Windows and Linux are my preferred platforms.</p>
+        </article>
+        <article class="zw-card zw-feat" style="--c: #73c8ff">
+          <div class="zw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 3-7 11h6l-1 7 7-11h-6l1-7Z"/></svg></div>
+          <h3>Automation</h3>
+          <p>I automate routine tasks and experiment with AI APIs. I use Codex while exploring new tools and writing code.</p>
+        </article>
+        <article class="zw-card zw-feat" style="--c: #73d8cb">
+          <div class="zw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="6" rx="1.5"/><rect x="4" y="13" width="16" height="6" rx="1.5"/><path d="M7.5 8h.1m-.1 8h.1M15 8h2m-2 8h2"/></svg></div>
+          <h3>Home server</h3>
+          <p>I built my first home server, running Debian 13. It’s where I practice setting up Linux and learn the basics of system administration.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="zw-section zw-projects" id="projects" aria-labelledby="projects-title">
+      <h2 class="zw-h2" id="projects-title">Projects on GitHub</h2>
+      <div class="zw-feats">
+        <article class="zw-card zw-project" style="--c: #a99cff">
+          <p class="zw-project__type">Feedback bot</p>
+          <h3>Predloshka</h3>
+          <p class="zw-project__text">A Telegram feedback bot that forwards messages and files to an admin and lets the admin reply through the bot.</p>
+          <a class="btn btn--ghost zw-project__link" href="https://github.com/deco9er/Predloshka" aria-label="View on GitHub — Predloshka">View on GitHub</a>
+        </article>
+        <article class="zw-card zw-project" style="--c: #73c8ff">
+          <p class="zw-project__type">Notifications</p>
+          <h3>Twitch Stream Tracker</h3>
+          <p class="zw-project__text">Tracks selected Twitch channels and sends Telegram notifications when streams start or end.</p>
+          <a class="btn btn--ghost zw-project__link" href="https://github.com/deco9er/twich-tracker" aria-label="View on GitHub — Twitch Stream Tracker">View on GitHub</a>
+        </article>
+        <article class="zw-card zw-project" style="--c: #73d8cb">
+          <p class="zw-project__type">Automation</p>
+          <h3>Minesweeper Bot</h3>
+          <p class="zw-project__text">Reads a Minesweeper board from the screen and controls the mouse. The desktop version runs on Windows and Linux.</p>
+          <a class="btn btn--ghost zw-project__link" href="https://github.com/deco9er/Sapper-bot" aria-label="View on GitHub — Minesweeper Bot">View on GitHub</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="zw-section zw-contact" id="contact" aria-labelledby="contact-title">
+      <div class="zw-card zw-contact__in">
+        <h2 class="zw-h2" id="contact-title">Let’s get in touch</h2>
+        <p class="zw-sub">My social circle is small, and I’m happy to meet new people. If you’d like to chat, suggest a collaboration, or discuss a commission, send me a message on Telegram or through my bot.</p>
+        <div class="zw-acts">
+          <a class="btn btn--glow" href="https://t.me/deco9er">Message me on Telegram</a>
+          <a class="btn btn--ghost" href="https://t.me/predIdeco9erbot">Suggestions bot</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zw-foot">
+    <div class="zw-foot__in">
+      <span class="mono">deco9er.fun</span>
+      <a href="https://github.com/deco9er">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
