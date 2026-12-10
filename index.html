@@ -1,139 +1,260 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <script>
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      try {
-        if (!sessionStorage.getItem('deco9er-intro')) document.documentElement.classList.add('zw-intro-on');
-      } catch {
-        document.documentElement.classList.add('zw-intro-on');
-      }
-    }
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>deco9er — разработчик на Python</title>
-  <meta name="description" content="Личное био deco9er. Пишу Telegram-ботов и приложения, автоматизирую рутину и осваиваю системное администрирование.">
-  <meta name="theme-color" content="#05060a">
-  <link rel="canonical" href="https://deco9er.fun/">
-  <link rel="alternate" hreflang="ru" href="https://deco9er.fun/">
-  <link rel="alternate" hreflang="en" href="https://deco9er.fun/en/">
-  <link rel="alternate" hreflang="x-default" href="https://deco9er.fun/">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://deco9er.fun/">
-  <meta property="og:title" content="deco9er — разработчик на Python">
-  <meta property="og:description" content="Личное био deco9er. Пишу Telegram-ботов и приложения, автоматизирую рутину и осваиваю системное администрирование.">
-  <meta property="og:locale" content="ru_RU">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="zw.css?v=2">
-  <script src="threads.js" defer></script>
-  <script src="zw.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deco9er — разработчик на Python</title>
+<meta name="description" content="deco9er — 15-летний Python-разработчик: Telegram-боты, автоматизация, свой сервер на Debian.">
+<link rel="icon" type="image/png" href="assets/deco9er-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0809;--bg2:#140e10;--card:#1a1214;--line:#2e1f23;--red:#c0283a;--red2:#ff4d63;--text:#f3e9ea;--mute:#a08c90;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(800px 500px at 85% -10%,rgba(192,40,58,.28),transparent 60%),radial-gradient(600px 400px at -10% 60%,rgba(192,40,58,.13),transparent 60%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,header,footer{position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+.skip{position:absolute;left:-999px;top:8px;background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:6px}
+
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,8,9,.72);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Unbounded;font-weight:800;font-size:20px;text-decoration:none}
+.logo img{width:40px;height:40px;object-fit:cover;object-position:top;border-radius:50%;background:var(--card);border:2px solid var(--red)}
+.logo b{color:var(--red2)}
+.links{display:flex;gap:28px}
+.links a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;transition:color .2s}
+.links a:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-family:'JetBrains Mono';font-size:13px}
+.lang a{padding:6px 10px;text-decoration:none;color:var(--mute)}
+.lang a.on{background:var(--red);color:#fff}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:60px 0 40px;min-height:calc(100vh - 68px)}
+.tag{display:inline-flex;gap:8px;align-items:center;font-family:'JetBrains Mono';font-size:13px;color:var(--red2);border:1px solid var(--line);background:var(--bg2);padding:6px 12px;border-radius:99px;margin-bottom:22px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--red2);box-shadow:0 0 12px var(--red2);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-family:Unbounded;font-weight:800;font-size:clamp(52px,9vw,120px);line-height:.95;letter-spacing:-.03em}
+h1 .g{position:relative;display:inline-block}
+h1 .g b{color:var(--red2)}
+.lead{font-size:19px;color:var(--mute);max-width:540px;margin:24px 0 34px}
+.lead strong{color:var(--text)}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);transition:transform .15s,background .2s;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--red);border-color:var(--red);box-shadow:0 10px 30px -10px var(--red)}
+.btn.main:hover{background:var(--red2)}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px}
+.stack span{font-family:'JetBrains Mono';font-size:13px;color:var(--mute);border:1px solid var(--line);padding:5px 11px;border-radius:8px;background:var(--bg2)}
+
+.hero-art{position:relative;display:flex;justify-content:center}
+.ring{position:absolute;width:420px;max-width:90%;aspect-ratio:1;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,var(--red),transparent 40%,var(--red2) 70%,transparent);filter:blur(50px);opacity:.45;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero-art img{position:relative;height:min(620px,72vh);width:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.bubble{position:absolute;top:8%;right:-2%;background:var(--text);color:var(--bg);font-weight:700;font-size:14px;padding:10px 16px;border-radius:16px 16px 16px 4px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite .4s;max-width:200px}
+.chipf{position:absolute;font-family:'JetBrains Mono';font-size:12px;background:var(--card);border:1px solid var(--line);padding:6px 10px;border-radius:10px;color:var(--red2)}
+.c1{left:0;top:32%;animation:float 6s ease-in-out infinite}
+.c2{right:2%;bottom:22%;animation:float 7s ease-in-out infinite 1s}
+.c3{left:6%;bottom:8%;animation:float 5.5s ease-in-out infinite .5s;color:var(--mute)}
+
+section{padding:90px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:36px}
+.kicker{font-family:'JetBrains Mono';color:var(--red2);font-size:14px;margin-bottom:8px}
+h2{font-family:Unbounded;font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1.1}
+h2 em{font-style:normal;color:var(--red2)}
+.peek{height:96px;width:96px;object-fit:cover;object-position:top;border-radius:50%;border:2px solid var(--line);background:var(--card);flex-shrink:0;transition:transform .3s}
+.peek:hover{transform:rotate(-8deg) scale(1.06)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .2s,border-color .2s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:#4a3036}
+.ic{font-family:'JetBrains Mono';font-size:22px;color:var(--red2);margin-bottom:16px}
+.card h3{font-family:Unbounded;font-size:19px;margin-bottom:8px;font-weight:500}
+.card p{color:var(--mute);font-size:15px}
+
+.proj{display:flex;flex-direction:column}
+.proj .badge{align-self:flex-start;font-family:'JetBrains Mono';font-size:12px;color:var(--red2);background:rgba(192,40,58,.12);border:1px solid rgba(192,40,58,.35);padding:4px 10px;border-radius:99px;margin-bottom:18px}
+.proj p{flex:1;margin-bottom:22px}
+.proj a{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;color:var(--text);border-top:1px solid var(--line);padding-top:16px}
+.proj a:hover{color:var(--red2)}
+.proj a svg{width:18px;height:18px}
+.proj .num{position:absolute;right:20px;top:14px;font-family:Unbounded;font-size:56px;font-weight:800;color:var(--line);line-height:1}
+
+.contact{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center;background:linear-gradient(150deg,#2a1418,var(--card) 60%);border:1px solid var(--line);border-radius:30px;padding:44px 56px;overflow:hidden}
+.contact img{height:360px}
+.contact p{color:var(--mute);font-size:17px;margin:16px 0 28px;max-width:560px}
+
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer .soc{display:flex;gap:18px}
+footer .soc a{text-decoration:none;font-weight:600}
+footer .soc a:hover{color:var(--red2)}
+
+.pet{position:fixed;right:18px;bottom:-30px;width:90px;z-index:30;cursor:pointer;transition:transform .3s;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));background:none;border:none;padding:0}
+.pet img{width:100%;display:block}
+.pet:hover{transform:translateY(-24px)}
+.pet-say{position:fixed;right:110px;bottom:60px;z-index:30;background:var(--text);color:var(--bg);padding:10px 14px;border-radius:14px 14px 4px 14px;font-size:14px;font-weight:700;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none;max-width:230px}
+.pet-say.show{opacity:1;transform:none}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center;padding-top:36px;min-height:auto}
+  .lead{margin-left:auto;margin-right:auto}
+  .btns,.stack{justify-content:center}
+  .hero-art img{height:420px}
+  .grid{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr;text-align:center;padding:30px 24px}
+  .contact img{height:240px;margin:0 auto}
+  .contact p{margin-left:auto;margin-right:auto}
+  .contact .btns{justify-content:center}
+  .links{display:none}
+  .sec-head{align-items:center}
+  .peek{width:72px;height:72px}
+  .pet{width:68px}
+  .bubble{right:2%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
 </head>
-<body>
-  <div class="zw-intro">
-    <span class="zw-intro__name" aria-hidden="true"><span>deco9er</span></span>
-    <button class="btn btn--ghost zw-intro__skip" type="button">Пропустить</button>
-  </div>
-  <div class="zw-grid-bg" aria-hidden="true"></div>
+<body id="top">
+<a class="skip" href="#about" data-i="skip">Пропустить</a>
 
-  <nav class="zw-nav" aria-label="Главное меню">
-    <div class="zw-nav__in">
-      <a class="zw-logo" href="#top">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x=".5" y=".5" width="23" height="23" rx="6"/><path d="M8 7.5h4a4.5 4.5 0 0 1 0 9H8z"/></svg>
-        <span>deco9er</span>
-      </a>
-      <div class="zw-links">
-        <a href="#about">Обо мне</a>
-        <a href="#projects">Проекты</a>
-        <a href="#contact">Контакты</a>
-      </div>
-      <div class="language-switch" role="group" aria-label="Язык сайта">
-        <span lang="ru" aria-current="page">RU</span>
-        <a lang="en" hreflang="en" href="en/index.html">EN</a>
-      </div>
+<header>
+  <div class="wrap"><nav>
+    <a class="logo" href="#top"><img src="assets/deco9er-portrait.webp" alt=""><span>deco<b>9</b>er</span></a>
+    <div class="links">
+      <a href="#about" data-i="n1">Обо мне</a>
+      <a href="#projects" data-i="n2">Проекты</a>
+      <a href="#contact" data-i="n3">Контакты</a>
     </div>
-  </nav>
+    <div class="lang"><a href="index.html" id="ru">RU</a><a href="en/index.html" id="en">EN</a></div>
+  </nav></div>
+</header>
 
-  <main id="top">
-    <header class="zw-hero" aria-labelledby="name">
-      <div class="zw-threads" aria-hidden="true"></div>
-      <div class="zw-spot" aria-hidden="true"></div>
-      <div class="zw-hero__in">
-        <p class="zw-eyebrow">Разработчик на Python</p>
-        <h1 class="zw-h1" id="name" data-blur>deco9er</h1>
-        <p class="zw-lead">Мне 15 лет. Недавно увлёкся программированием и системным администрированием. Пишу небольшие программы, пробую новое и учусь на своих проектах.</p>
-        <div class="zw-acts">
-          <a class="btn btn--glow" href="#contact">Контакты</a>
-          <a class="btn btn--ghost" href="#projects">Проекты</a>
+<main>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="tag"><i></i><span data-i="tag">Разработчик на Python</span></div>
+      <h1><span class="g" data-t="deco9er">deco<b>9</b>er</span></h1>
+      <p class="lead" data-i="lead" data-html>Мне <strong>15 лет</strong>. Недавно увлёкся программированием и системным администрированием: пишу небольшие программы, пробую новое и учусь на собственных проектах.</p>
+      <div class="btns">
+        <a class="btn main" href="#contact" data-i="b1">Контакты</a>
+        <a class="btn" href="#projects" data-i="b2">Проекты →</a>
+      </div>
+      <div class="stack"><span>Python</span><span>aiogram</span><span>Linux</span><span>Debian 13</span><span>Windows</span><span>API</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="ring"></div>
+      <img src="assets/deco9er-mascot-512.webp" srcset="assets/deco9er-mascot-256.webp 256w, assets/deco9er-mascot-512.webp 512w" sizes="(max-width: 900px) 196px, min(289px, 33.6vh)" alt="Маскот deco9er">
+      <div class="bubble" data-i="bubble">…ну привет. Скролль вниз.</div>
+      <div class="chipf c1">import aiogram</div>
+      <div class="chipf c2">$ sudo apt upgrade</div>
+      <div class="chipf c3">print("hi")</div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker">// 01</div><h2 data-i="h_about" data-html>Чем <em>занимаюсь</em></h2></div>
+      <img class="peek" src="assets/deco9er-portrait.webp" alt="">
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ic">&gt;_</div><h3 data-i="a1t">Боты и приложения</h3><p data-i="a1">Пишу небольшие Telegram-боты и десктопные приложения на Python. Предпочитаю Windows и Linux.</p></div>
+      <div class="card"><div class="ic">⚙</div><h3 data-i="a2t">Автоматизация</h3><p data-i="a2">Автоматизирую рутину и пробую подключать ИИ через API. Пока осваиваю новые инструменты, пользуюсь Codex.</p></div>
+      <div class="card"><div class="ic">▤</div><h3 data-i="a3t">Свой сервер</h3><p data-i="a3">Собрал свой первый домашний сервер на Debian 13 и изучаю администрирование Linux.</p></div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="sec-head">
+      <div><div class="kicker">// 02</div><h2 data-i="h_proj" data-html>Проекты на <em>GitHub</em></h2></div>
+      <img class="peek" src="assets/deco9er-portrait.webp" alt="" style="transform:scaleX(-1)">
+    </div>
+    <div class="grid">
+      <div class="card proj"><span class="num">01</span><span class="badge" data-i="p1b">бот обратной связи</span><h3>Predloshka</h3><p data-i="p1">Telegram-бот для предложки: пользователи присылают сообщения и файлы, а админ отвечает им прямо через бота.</p><a href="https://github.com/deco9er/Predloshka" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span data-i="open">Открыть на GitHub</span> ↗</a></div>
+      <div class="card proj"><span class="num">02</span><span class="badge" data-i="p2b">уведомления</span><h3>Twitch Stream Tracker</h3><p data-i="p2">Следит за выбранными Twitch-каналами и присылает уведомления в Telegram, когда стрим начинается и заканчивается.</p><a href="https://github.com/deco9er/twich-tracker" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span data-i="open">Открыть на GitHub</span> ↗</a></div>
+      <div class="card proj"><span class="num">03</span><span class="badge" data-i="p3b">автоматизация</span><h3>Minesweeper Bot</h3><p data-i="p3">Распознаёт поле «Сапёра» на экране и сам управляет мышкой. Десктопная версия работает на Windows и Linux.</p><a href="https://github.com/deco9er/Sapper-bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg><span data-i="open">Открыть на GitHub</span> ↗</a></div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="contact">
+      <img src="assets/deco9er-mascot-256.webp" alt="Маскот deco9er">
+      <div>
+        <div class="kicker">// 03</div>
+        <h2 data-i="h_c" data-html>Давайте <em>знакомиться</em></h2>
+        <p data-i="c">Знакомых у меня немного, так что новым людям я рад. Пиши, если хочешь просто пообщаться, сделать что-то вместе или заказать проект: в Telegram или через бота.</p>
+        <div class="btns">
+          <a class="btn main" href="https://t.me/deco9er" target="_blank" rel="noopener" data-i="tg">Написать в Telegram</a>
+          <a class="btn" href="https://t.me/predldeco9erbot" target="_blank" rel="noopener" data-i="bot">Бот предложений</a>
         </div>
       </div>
-    </header>
-
-    <section class="zw-section" id="about" aria-labelledby="about-title">
-      <h2 class="zw-h2" id="about-title">Чем занимаюсь</h2>
-      <div class="zw-feats">
-        <article class="zw-card zw-feat" style="--c: #a99cff">
-          <div class="zw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 7 4 5-4 5m7 0h5"/></svg></div>
-          <h3>Боты и приложения</h3>
-          <p>Пишу на Python небольших Telegram-ботов и десктопные приложения. Для работы предпочитаю Windows и Linux.</p>
-        </article>
-        <article class="zw-card zw-feat" style="--c: #73c8ff">
-          <div class="zw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 3-7 11h6l-1 7 7-11h-6l1-7Z"/></svg></div>
-          <h3>Автоматизация</h3>
-          <p>Автоматизирую рутинные задачи и пробую подключать ИИ через API. Пользуюсь Codex, пока разбираюсь в новых инструментах и пишу код.</p>
-        </article>
-        <article class="zw-card zw-feat" style="--c: #73d8cb">
-          <div class="zw-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="6" rx="1.5"/><rect x="4" y="13" width="16" height="6" rx="1.5"/><path d="M7.5 8h.1m-.1 8h.1M15 8h2m-2 8h2"/></svg></div>
-          <h3>Свой сервер</h3>
-          <p>Собрал первый домашний сервер на Debian 13. На нём учусь настраивать Linux и осваиваю системное администрирование.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="zw-section zw-projects" id="projects" aria-labelledby="projects-title">
-      <h2 class="zw-h2" id="projects-title">Проекты на GitHub</h2>
-      <div class="zw-feats">
-        <article class="zw-card zw-project" style="--c: #a99cff">
-          <p class="zw-project__type">Бот обратной связи</p>
-          <h3>Predloshka</h3>
-          <p class="zw-project__text">Telegram-бот для обращений и предложений. Пользователи отправляют сообщения и файлы, администратор отвечает через бота.</p>
-          <a class="btn btn--ghost zw-project__link" href="https://github.com/deco9er/Predloshka" aria-label="Открыть на GitHub — Predloshka">Открыть на GitHub</a>
-        </article>
-        <article class="zw-card zw-project" style="--c: #73c8ff">
-          <p class="zw-project__type">Уведомления</p>
-          <h3>Twitch Stream Tracker</h3>
-          <p class="zw-project__text">Следит за выбранными каналами Twitch и присылает уведомления в Telegram о начале и завершении эфира.</p>
-          <a class="btn btn--ghost zw-project__link" href="https://github.com/deco9er/twich-tracker" aria-label="Открыть на GitHub — Twitch Stream Tracker">Открыть на GitHub</a>
-        </article>
-        <article class="zw-card zw-project" style="--c: #73d8cb">
-          <p class="zw-project__type">Автоматизация</p>
-          <h3>Minesweeper Bot</h3>
-          <p class="zw-project__text">Распознаёт поле «Сапёра» на экране и управляет мышью. Десктопная версия работает на Windows и Linux.</p>
-          <a class="btn btn--ghost zw-project__link" href="https://github.com/deco9er/Sapper-bot" aria-label="Открыть на GitHub — Minesweeper Bot">Открыть на GitHub</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="zw-section zw-contact" id="contact" aria-labelledby="contact-title">
-      <div class="zw-card zw-contact__in">
-        <h2 class="zw-h2" id="contact-title">Давайте знакомиться</h2>
-        <p class="zw-sub">У меня небольшой круг общения, и я рад новым знакомствам. Если хотите пообщаться, предложить совместный проект или обсудить заказ, напишите мне в Telegram или через бота.</p>
-        <div class="zw-acts">
-          <a class="btn btn--glow" href="https://t.me/deco9er">Написать в Telegram</a>
-          <a class="btn btn--ghost" href="https://t.me/predldeco9erbot">Бот предложений</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="zw-foot">
-    <div class="zw-foot__in">
-      <span class="mono">deco9er.fun</span>
-      <a href="https://github.com/deco9er">GitHub</a>
     </div>
-  </footer>
+  </section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top"><img src="assets/deco9er-portrait.webp" alt=""><span>deco<b>9</b>er.fun</span></a>
+  <div class="soc"><a href="https://github.com/deco9er" target="_blank" rel="noopener">GitHub</a><a href="https://t.me/deco9er" target="_blank" rel="noopener">Telegram</a></div>
+</div></footer>
+
+<div class="pet-say" id="say" aria-live="polite"></div>
+<button class="pet" id="pet" aria-label="Маскот"><img src="assets/deco9er-mascot-256.webp" alt=""></button>
+
+<script>
+(() => {
+  const EN = {
+    skip:'Skip', n1:'About', n2:'Projects', n3:'Contact', tag:'Python developer',
+    lead:'I\'m <strong>15</strong>. I recently got into programming and system administration: I write small programs, try new things and learn from my own projects.',
+    b1:'Contact', b2:'Projects →', bubble:'…hey. Scroll down.',
+    h_about:'What I <em>do</em>', a1t:'Bots & apps', a1:'I write small Telegram bots and desktop apps in Python. I prefer Windows and Linux.',
+    a2t:'Automation', a2:'I automate routine tasks and experiment with plugging AI in via APIs. I use Codex while learning new tools.',
+    a3t:'Own server', a3:'Built my first home server on Debian 13 and I\'m learning Linux administration.',
+    h_proj:'Projects on <em>GitHub</em>', open:'Open on GitHub',
+    p1b:'feedback bot', p1:'A Telegram suggestion bot: users send messages and files, and the admin replies right through the bot.',
+    p2b:'notifications', p2:'Watches selected Twitch channels and sends Telegram alerts when a stream starts and ends.',
+    p3b:'automation', p3:'Recognizes the Minesweeper board on screen and controls the mouse by itself. Desktop version runs on Windows and Linux.',
+    h_c:'Let\'s <em>get acquainted</em>', c:'I don\'t know many people, so I\'m always glad to meet new ones. Message me to chat, build something together or order a project — on Telegram or via the bot.',
+    tg:'Message on Telegram', bot:'Suggestions bot'
+  };
+  const lines = {
+    ru:['…', 'Чего тыкаешь?', 'Я тут просто постою.', 'Напиши ему в Telegram.', 'Debian 13 — это база.', 'print("привет")', 'Капюшон — это стиль.'],
+    en:['…', 'Why are you poking me?', 'I\'ll just stand here.', 'Message him on Telegram.', 'Debian 13 is based.', 'print("hi")', 'The hoodie is a vibe.']
+  };
+  const lang = window.LANG === 'en' ? 'en' : 'ru';
+  document.getElementById(lang).classList.add('on');
+  if (lang === 'en') {
+    document.documentElement.lang = 'en';
+    document.title = 'deco9er — Python developer';
+    document.querySelectorAll('[data-i]').forEach(el => {
+      const t = EN[el.dataset.i]; if (t == null) return;
+      if (el.hasAttribute('data-html')) el.innerHTML = t; else el.textContent = t;
+    });
+  }
+
+  let i = 0, t;
+  const say = document.getElementById('say');
+  document.getElementById('pet').addEventListener('click', () => {
+    say.textContent = lines[lang][i++ % lines[lang].length];
+    say.classList.add('show'); clearTimeout(t);
+    t = setTimeout(() => say.classList.remove('show'), 2200);
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.1});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+})();
+</script>
 </body>
 </html>
