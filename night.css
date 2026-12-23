@@ -17,7 +17,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("assets/burgundy-background.webp") center / cover no-repeat;
+  background: url("assets/burgundy-background-v2.webp") center / cover no-repeat;
 }
 ::selection { background: #803240; color: white; }
 .wrap { width: min(1120px, 90%); margin: auto; }
